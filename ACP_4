@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Handle Errors in JS</title>
+</head>
+<body>
+
+    <h2>Handle Errors in JavaScript</h2>
+
+    <button onclick="checkNumber()">Check Number</button>
+    <p id="output"></p>
+
+    <script>
+        function checkNumber() {
+            try {
+                let num = -5; // change value to test
+
+                // Creating a custom error
+                if (num < 0) {
+                    throw new Error("Number cannot be negative");
+                }
+
+                document.getElementById("output").innerHTML =
+                    "Valid number: " + num;
+
+            } catch (error) {
+                // Display error message
+                document.getElementById("output").innerHTML =
+                    "Error: " + error.message;
+            }
+        }
+    </script>
+
+</body>
+</html>
